@@ -3,7 +3,8 @@
     "address": "EC:ED:73:FA:4A:CC",
     "nameMatch": "sound flow"
   },
-  "wakeWord": "alex",
+  "wakeWord": "",
+  "_wakeWord_help": "Empty = no wake word: a command phrase alone triggers (say just 'musica'). Set to e.g. 'alex' to require 'Alex, pon musica' and avoid accidental triggers.",
   "voice": {
     "micSource": "",
     "_micSource_help": "PipeWire source to listen on. Empty = use the speaker's own Bluetooth HFP mic (switches the speaker to HFP to listen, then back to A2DP to play). On a Raspberry Pi the onboard-BT HFP mic is often silent, so set this to a USB mic's source name (see `pactl list sources short`) - that also lets it listen WHILE music plays, since there's no A2DP/HFP conflict."
