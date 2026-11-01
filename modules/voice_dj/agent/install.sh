@@ -75,6 +75,12 @@ Wants=pipewire.service wireplumber.service
 [Service]
 Type=simple
 Environment=PATH=$AUDIO_BIN:$PATH
+# The desktop display, for Chromium (Spotify) + xdotool. At boot the
+# --user service doesn't always inherit these from the graphical
+# session, so pin them (stable on a single-seat Pi). Without DISPLAY the
+# agent thinks there's no screen and silently falls back to radio.
+Environment=DISPLAY=:0
+Environment=WAYLAND_DISPLAY=wayland-0
 ExecStart=$VENV/bin/python $AGENT_DIR/listen.py
 Restart=on-failure
 RestartSec=5
