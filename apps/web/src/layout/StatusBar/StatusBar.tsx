@@ -140,6 +140,42 @@ function QuickSettingsPanel() {
 }
 
 /** Always visible, minimal, never crowded - time, date, weather, connection, notifications, quick settings. */
+/** Toggles browser fullscreen, so the kiosk can hide Chromium's own bars. */
+function FullscreenButton() {
+  const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggle = useCallback(() => {
+    const action = document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen();
+    action.catch(() => {
+      /* Browser refused (e.g. not triggered by a tap) - nothing to do. */
+    });
+  }, []);
+
+  const label = isFullscreen ? "Salir de pantalla completa" : "Pantalla completa";
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition-colors duration-base ease-out hover:bg-surface-hover hover:text-text-primary"
+      aria-label={label}
+      title={label}
+    >
+      <span className="material-symbols-rounded text-lg" aria-hidden>
+        {isFullscreen ? "fullscreen_exit" : "fullscreen"}
+      </span>
+    </button>
+  );
+}
+
 export function StatusBar() {
   const [now, setNow] = useState(() => new Date());
 
@@ -159,6 +195,8 @@ export function StatusBar() {
         <WeatherIndicator />
 
         <ConnectionIndicator />
+
+        <FullscreenButton />
 
         <Popover>
           <PopoverTrigger asChild>
