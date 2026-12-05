@@ -1,7 +1,7 @@
 {
   "unlockTtlMinutes": 15,
   "staleAfterHours": 24,
-  "bluetoothPollIntervalSeconds": 30,
+  "bluetoothPollIntervalSeconds": 60,
   "bluetoothPingTimeoutSeconds": 5,
   "bluetoothMissesBeforeLeave": 3
 }

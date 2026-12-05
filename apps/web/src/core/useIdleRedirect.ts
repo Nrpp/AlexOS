@@ -37,6 +37,9 @@ export function useIdleRedirect(): void {
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
     const goHome = () => {
+      // Taps inside the embedded music player (an iframe) never reach
+      // this window, so it would look idle while someone is using it.
+      if (pathnameRef.current === "/music") return resetTimer();
       if (pathnameRef.current !== "/") navigate("/", { replace: true });
     };
 

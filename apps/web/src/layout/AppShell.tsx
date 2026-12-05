@@ -9,6 +9,7 @@ import { DialogsLayer } from "./DialogsLayer";
 import { PresenceGate } from "./PresenceGate";
 import { useAutoTheme } from "../core/useAutoTheme";
 import { useIdleRedirect } from "../core/useIdleRedirect";
+import { useMusicAutoOpen } from "../core/useMusicAutoOpen";
 
 /**
  * The fixed structure every AlexOS screen follows: Status Bar, Main
@@ -24,6 +25,8 @@ export function AppShell() {
   // Same reasoning: mounted once so the idle timer survives navigation
   // instead of resetting on every page change - see useIdleRedirect.ts.
   useIdleRedirect();
+  // Google Home "poner música" (via CarPi) jumps straight to the music page.
+  useMusicAutoOpen();
 
   return (
     <DialogsLayer>

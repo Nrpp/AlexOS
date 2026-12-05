@@ -1,0 +1,6 @@
+[Unit]
+Description=Reset the built-in Bluetooth chip (AlexOS /movil button)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bt-reset.sh

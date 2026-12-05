@@ -1,0 +1,6 @@
+{
+  "output": "HDMI-A-1",
+  "waylandDisplay": "wayland-0",
+  "runtimeDir": "/host-run-user/1000",
+  "timezone": "Europe/Madrid"
+}

@@ -5,6 +5,7 @@ import { formatFriendlyDate, formatTime } from "@alexos/utils";
 import { useEventBus, useTheme } from "@alexos/hooks";
 import type { Notification } from "@alexos/types";
 import { useCore } from "../../core/useCore";
+import { usePresenceStatus } from "../../core/usePresenceStatus";
 
 interface WeatherReading {
   icon: string;
@@ -140,6 +141,69 @@ function QuickSettingsPanel() {
 }
 
 /** Always visible, minimal, never crowded - time, date, weather, connection, notifications, quick settings. */
+interface KeyboardLock {
+  lock?: (keys?: string[]) => Promise<void>;
+  unlock?: () => void;
+}
+
+/**
+ * Toggles browser fullscreen, so the kiosk can hide Chromium's own bars.
+ * While the dashboard is away-locked (modules/presence), fullscreen can
+ * be entered but not left: the exit button is hidden and Escape is
+ * captured (Keyboard Lock API - Chromium then only exits on a long press).
+ */
+function FullscreenButton() {
+  const [isFullscreen, setIsFullscreen] = useState(() => Boolean(document.fullscreenElement));
+  const { status } = usePresenceStatus();
+  const locked = status?.locked ?? false;
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  useEffect(() => {
+    const keyboard = (navigator as Navigator & { keyboard?: KeyboardLock }).keyboard;
+    if (!keyboard?.lock || !keyboard.unlock) return;
+    if (locked && isFullscreen) {
+      keyboard.lock(["Escape"]).catch(() => {
+        /* Not supported here - the hidden button is still the main guard. */
+      });
+    } else {
+      keyboard.unlock();
+    }
+  }, [locked, isFullscreen]);
+
+  const toggle = useCallback(() => {
+    if (document.fullscreenElement && locked) return;
+    const action = document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen();
+    action.catch(() => {
+      /* Browser refused (e.g. not triggered by a tap) - nothing to do. */
+    });
+  }, [locked]);
+
+  if (isFullscreen && locked) return null;
+
+  const label = isFullscreen ? "Salir de pantalla completa" : "Pantalla completa";
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition-colors duration-base ease-out hover:bg-surface-hover hover:text-text-primary"
+      aria-label={label}
+      title={label}
+    >
+      <span className="material-symbols-rounded text-lg" aria-hidden>
+        {isFullscreen ? "fullscreen_exit" : "fullscreen"}
+      </span>
+    </button>
+  );
+}
+
 export function StatusBar() {
   const [now, setNow] = useState(() => new Date());
 
@@ -159,6 +223,8 @@ export function StatusBar() {
         <WeatherIndicator />
 
         <ConnectionIndicator />
+
+        <FullscreenButton />
 
         <Popover>
           <PopoverTrigger asChild>

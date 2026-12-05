@@ -1,20 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { Dialog, DialogContent, Button } from "@alexos/ui";
-import { useEventBus, usePolling } from "@alexos/hooks";
+import { usePolling } from "@alexos/hooks";
 import type { RegisteredModule } from "@alexos/types";
 import { useCore } from "../core/useCore";
+import { usePresenceStatus } from "../core/usePresenceStatus";
 import { widgetRegistry } from "../modules/registry";
 
-interface PresenceStatus {
-  locked: boolean;
-  home: boolean;
-  primaryDeviceId: string | null;
-  pinConfigured: boolean;
-  devices: unknown[];
-}
-
-const STATUS_POLL_MS = 10_000;
 const MODULES_POLL_MS = 5 * 60_000; // the installed-module list changes essentially never at runtime
 const MAX_QUICK_ATTEMPTS = 5;
 const QUICK_ATTEMPT_WINDOW_MS = 30_000;
@@ -240,8 +232,8 @@ function PinPad({
  * `home` is true - the primary device is present - this is inert: the
  * dashboard renders exactly as it does today.
  *
- * Polls GET /api/v1/modules/presence/status (via usePolling,
- * packages/hooks) so a server-side unlock TTL quietly expiring is
+ * Polls GET /api/v1/modules/presence/status (via usePresenceStatus,
+ * core/) so a server-side unlock TTL quietly expiring is
  * still caught even with no Event Bus push, and also refetches
  * immediately on `presence.updated` for near-live reactions to a
  * webhook call or a Settings change.
@@ -249,15 +241,7 @@ function PinPad({
 export function PresenceGate({ children }: { children: ReactNode }) {
   const { apiClient, eventBus } = useCore();
   const [pinPadOpen, setPinPadOpen] = useState(false);
-
-  const fetchStatus = useCallback(async () => {
-    const response = await fetch(`${apiClient.baseUrl}/api/v1/modules/presence/status`);
-    if (!response.ok) throw new Error("presence status request failed");
-    return (await response.json()) as PresenceStatus;
-  }, [apiClient]);
-
-  const { data: status, refetch } = usePolling(fetchStatus, STATUS_POLL_MS);
-  useEventBus(eventBus, "presence.updated", () => void refetch());
+  const { status, refetch } = usePresenceStatus();
 
   const handleUnlocked = useCallback(() => {
     setPinPadOpen(false);

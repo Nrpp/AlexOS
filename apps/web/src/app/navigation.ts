@@ -5,6 +5,10 @@ export interface NavItem {
   icon: string;
 }
 
+/** CarPi, the Bluetooth/Spotify music screen running on the same Pi. */
+export const MUSIC_URL =
+  import.meta.env.VITE_MUSIC_URL || `${window.location.protocol}//${window.location.hostname}:8080`;
+
 /**
  * The single source of truth for the Dock and the Router. AI, Finance,
  * and Vehicle were removed - AI and Finance were scripted/mock
@@ -20,6 +24,7 @@ export const NAV_ITEMS: NavItem[] = [
   { path: "/network", label: "Network", icon: "lan" },
   { path: "/communication", label: "Communication", icon: "forum" },
   { path: "/media", label: "Media", icon: "music_note" },
+  { path: "/music", label: "Música", icon: "queue_music" },
   { path: "/room", label: "Room", icon: "living" },
   { path: "/utilities", label: "Utilities", icon: "widgets" },
   { path: "/settings", label: "Settings", icon: "settings" },
