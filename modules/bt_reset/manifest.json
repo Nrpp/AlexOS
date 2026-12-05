@@ -1,0 +1,11 @@
+{
+  "name": "bt_reset",
+  "version": "0.1.0",
+  "author": "AlexOS",
+  "description": "Shows whether the Pi's Bluetooth is working and resets the chip when it hangs (via the host's bt-reset.service).",
+  "permissions": [],
+  "dependencies": [],
+  "routes": ["/state", "/reset"],
+  "widgets": [],
+  "icon": "bluetooth"
+}
