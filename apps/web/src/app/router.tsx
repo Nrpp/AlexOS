@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 import { AppShell } from "../layout/AppShell";
 
@@ -13,11 +13,21 @@ const NetworkPage = lazy(() => import("../pages/Network"));
 const CommunicationPage = lazy(() => import("../pages/Communication"));
 const MediaPage = lazy(() => import("../pages/Media"));
 const MusicPage = lazy(() => import("../pages/Music"));
+const MovilPage = lazy(() => import("../pages/Movil"));
 const RoomPage = lazy(() => import("../pages/Room"));
 const UtilitiesPage = lazy(() => import("../pages/Utilities"));
 const SettingsPage = lazy(() => import("../pages/Settings"));
 
 export const router = createBrowserRouter([
+  // Phone page - outside AppShell (no Status Bar / Dock / presence lock).
+  {
+    path: "/movil",
+    element: (
+      <Suspense fallback={null}>
+        <MovilPage />
+      </Suspense>
+    ),
+  },
   {
     element: <AppShell />,
     children: [

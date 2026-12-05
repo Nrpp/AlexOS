@@ -1,0 +1,11 @@
+{
+  "name": "screen",
+  "version": "0.1.0",
+  "author": "AlexOS",
+  "description": "Turns the Pi's HDMI screen on/off with wlr-randr - the same command the nightly cron uses.",
+  "permissions": [],
+  "dependencies": [],
+  "routes": ["/state", "/on", "/off"],
+  "widgets": [],
+  "icon": "desktop_windows"
+}

@@ -75,6 +75,17 @@ services:
       # control, not broad host access. Comment out if you don't run
       # Tailscale on this Pi.
       - /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock
+      # Lets modules/screen run wlr-randr against the Pi's own Wayland
+      # session (/run/user/<uid>/wayland-0) to turn the screen on/off -
+      # same command as the nightly cron. rslave so the user's runtime
+      # tmpfs still shows up if it's mounted after this container starts
+      # (boot order). Like the mounts above, it's host access: anything
+      # in this container can talk to the desktop session.
+      - type: bind
+        source: /run/user
+        target: /host-run-user
+        bind:
+          propagation: rslave
     restart: unless-stopped
 
   web:
@@ -90,6 +101,10 @@ services:
       - "${ALEXOS_WEB_PORT:-8090}:80"
     depends_on:
       - api
+    # nginx proxies /api/screen/ to the API on the host (see nginx.conf)
+    # so the phone page (/movil) works from any device, same origin.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
 
 volumes:
