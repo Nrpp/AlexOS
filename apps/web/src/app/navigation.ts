@@ -3,15 +3,11 @@ export interface NavItem {
   label: string;
   /** Material Symbols Rounded ligature name. */
   icon: string;
-  /**
-   * Set for Dock shortcuts that leave AlexOS (another app on the Pi),
-   * rendered as a plain link instead of a router route.
-   */
-  href?: string;
 }
 
 /** CarPi, the Bluetooth/Spotify music screen running on the same Pi. */
-const MUSIC_URL = import.meta.env.VITE_MUSIC_URL || "http://localhost:8080";
+export const MUSIC_URL =
+  import.meta.env.VITE_MUSIC_URL || `${window.location.protocol}//${window.location.hostname}:8080`;
 
 /**
  * The single source of truth for the Dock and the Router. AI, Finance,
@@ -28,7 +24,7 @@ export const NAV_ITEMS: NavItem[] = [
   { path: "/network", label: "Network", icon: "lan" },
   { path: "/communication", label: "Communication", icon: "forum" },
   { path: "/media", label: "Media", icon: "music_note" },
-  { path: "/music", label: "Música", icon: "queue_music", href: MUSIC_URL },
+  { path: "/music", label: "Música", icon: "queue_music" },
   { path: "/room", label: "Room", icon: "living" },
   { path: "/utilities", label: "Utilities", icon: "widgets" },
   { path: "/settings", label: "Settings", icon: "settings" },

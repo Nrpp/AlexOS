@@ -4,13 +4,6 @@ import { motion as motionTokens } from "@alexos/config";
 import type { NavItem } from "../../app/navigation";
 
 export function DockIcon({ item }: { item: NavItem }) {
-  if (item.href) {
-    return (
-      <a href={item.href} aria-label={item.label} title={item.label} className="relative">
-        <DockBubble icon={item.icon} isActive={false} />
-      </a>
-    );
-  }
   return (
     <NavLink to={item.path} end={item.path === "/"} aria-label={item.label} className="relative">
       {({ isActive }) => <DockBubble icon={item.icon} isActive={isActive} />}
