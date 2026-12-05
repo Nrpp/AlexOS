@@ -2,10 +2,15 @@
   "name": "screen",
   "version": "0.1.0",
   "author": "AlexOS",
-  "description": "Turns the Pi's HDMI screen on/off with wlr-randr - the same command the nightly cron uses.",
+  "description": "Turns the Pi's HDMI screen on/off with wlr-randr, by hand or on a schedule (weekdays/weekend).",
   "permissions": [],
   "dependencies": [],
-  "routes": ["/state", "/on", "/off"],
+  "routes": [
+    "/state",
+    "/on",
+    "/off",
+    "/schedule"
+  ],
   "widgets": [],
   "icon": "desktop_windows"
 }
